@@ -21,6 +21,25 @@ in ghci, type `"bd sn sn sn" :: Pattern String` (the type is needed for disambig
 
 this shows that during the first quarter of the period, the "bd" sample will be played, and in the following three quarters, the "sn" sample.
 
+### what does a pattern transformer do?
+
+these are your sources of information:
+* the manual (pdf on tidal home page) 
+* API docs and source code (hint: `cabal haddock --hyperlink-source` and open the HTML page in your browser)
+* look at the transformer's textual output
+
+E.g., the `brak` transformer
+* manual says "Make a paern sound a bit like a breakbeat" but this does not really explain it
+* source code says `brak = every 2 (((1%4) <~) . (\x -> cat [x, silence]))`
+* typing `brak "bd sn sn sn" :: Pattern String` in ghci says
+
+        [((1 % 4,3 % 8),"bd"),((3 % 8,1 % 2),"sn"),((1 % 2,5 % 8),"sn"),((5 % 8,3 % 4),"sn")]
+
+
+
+
+
+
 ### there are two kinds of patterns, really
 
 there are probably more, but most often we use `Pattern String` (e.g., `"bd sn sn sn" :: Pattern String`)
