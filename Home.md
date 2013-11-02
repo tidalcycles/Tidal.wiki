@@ -65,7 +65,6 @@ both above expressions describe the same value (you can check with ghci)
 
     [((0 % 1,1 % 3),"bd"),((1 % 3,2 % 3),"sn"),((2 % 3,1 % 1),"sn")]
 
-
-
+The mapping from concrete to abstract syntax is only given in the source (it seems). For instance, to find out that `"bd sn sn"` really uses `cat`, look here: <http://hackage.haskell.org/package/tidal-0.2.7/docs/src/Sound-Tidal-Parse.html#pSequenceN> 
 
 
