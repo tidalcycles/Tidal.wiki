@@ -36,10 +36,6 @@ E.g., the `brak` transformer
         [((1 % 4,3 % 8),"bd"),((3 % 8,1 % 2),"sn"),((1 % 2,5 % 8),"sn"),((5 % 8,3 % 4),"sn")]
 
 
-
-
-
-
 ### there are two kinds of patterns, really
 
 there are probably more, but most often we use `Pattern String` (e.g., `"bd sn sn sn" :: Pattern String`)
@@ -54,3 +50,22 @@ Most of the pattern transformers are generic, like
 but some are specific, like 
 
     interlace :: OscPattern -> OscPattern -> OscPattern
+
+### it is a DSL, and it is an EDSL
+
+embedded DSL: Patterns are Haskell values, and you can combined them by Haskell functions, so the visible syntax is Haskell syntax, e.g.:
+
+    cat [ "bd" :: Pattern String, "sn" :: Pattern String, "sn" :: Pattern String ]
+    
+DSL: Tidal also has concrete syntax that allows to write longer strings describing patterns. They will be processed by a parser that inserts calls to pattern combinators, e.g.:
+
+    "bd sn sn" :: Pattern String
+
+both above expressions describe the same value (you can check with ghci)
+
+    [((0 % 1,1 % 3),"bd"),((1 % 3,2 % 3),"sn"),((2 % 3,1 % 1),"sn")]
+
+
+
+
+
