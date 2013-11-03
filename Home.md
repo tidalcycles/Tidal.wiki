@@ -15,18 +15,20 @@ For the moment, it contains just a few notes, mostly from a programmer's standpo
 
 ### what is a Pattern?
 
-in ghci, type `"bd sn sn sn" :: Pattern String` (the type is needed for disambiguation of the overloaded string literal) which gives
+A pattern describes something that varies with time. Time is the unit interval.
+
+In ghci, type `"bd sn sn sn" :: Pattern String` (the type is needed for disambiguation of the overloaded string literal) which gives
 
     [((0 % 1,1 % 4),"bd"),((1 % 4,1 % 2),"sn"),((1 % 2,3 % 4),"sn"),((3 % 4,1 % 1),"sn")]
 
 this shows that during the first quarter of the period, the "bd" sample will be played, and in the following three quarters, the "sn" sample.
 
-### what does a pattern transformer do?
+### how to find outr what a pattern transformer does
 
 these are your sources of information:
 * the manual (pdf on tidal home page) <https://github.com/yaxu/Tidal/raw/master/doc/tidal.pdf>
-* API docs and source code (hint: `cabal haddock --hyperlink-source` and open the HTML page in your browser)
-* look at the transformer's textual output
+* API docs and source code (on hackage: <http://hackage.haskell.org/package/tidal-0.2.7/docs/Sound-Tidal-Strategies.html>, locally: run `cabal haddock --hyperlink-source` and open the HTML page in your browser)
+* look at the transformer's textual output in ghci
 
 E.g., the `brak` transformer
 * manual says "Make a pattern sound a bit like a breakbeat" but this does not really explain it
@@ -39,11 +41,11 @@ E.g., the `brak` transformer
 ### there are two kinds of patterns, really
 
 there are probably more, but most often we use `Pattern String` (e.g., `"bd sn sn sn" :: Pattern String`)
-and `OscPattern` which is actually `Pattern OscMap`. For conversion, use
+and `OscPattern` which is actually `Pattern OscMap`. You send `OscPattern` to the backend (it is the argument type for the `d1` function). For conversion, use
 
     sound :: Pattern String -> OscPattern
 
-Most of the pattern transformers are generic, like 
+Typical usage is `d1 $ sound "bd"` Note that `"bd"` is an overloaded String literal and its actual type is `Pattern String`. Most of the pattern transformers are generic, like 
 
     rev :: Pattern a -> Pattern a 
 
