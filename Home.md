@@ -24,12 +24,12 @@ this shows that during the first quarter of the period, the "bd" sample will be 
 ### what does a pattern transformer do?
 
 these are your sources of information:
-* the manual (pdf on tidal home page) 
+* the manual (pdf on tidal home page) <https://github.com/yaxu/Tidal/raw/master/doc/tidal.pdf>
 * API docs and source code (hint: `cabal haddock --hyperlink-source` and open the HTML page in your browser)
 * look at the transformer's textual output
 
 E.g., the `brak` transformer
-* manual says "Make a paern sound a bit like a breakbeat" but this does not really explain it
+* manual says "Make a pattern sound a bit like a breakbeat" but this does not really explain it
 * source code says `brak = every 2 (((1%4) <~) . (\x -> cat [x, silence]))`
 * typing `brak "bd sn sn sn" :: Pattern String` in ghci says
 
