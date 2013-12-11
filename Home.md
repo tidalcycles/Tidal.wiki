@@ -5,7 +5,7 @@ For the moment, it contains just a few notes, mostly from a programmer's standpo
 ### how to use tidal from ghci directly (without emacs)
 
     ghci -XOverloadedStrings
-    :m Sound.Tidal.Stream Sound.Tidal.Dirt Sound.Tidal.Pattern Sound.Tidal.Strategies
+    :m Sound.Tidal.Context
     d1 <- dirtstream "d1"
     d1 $ sound "bd sn sn sn"
 
