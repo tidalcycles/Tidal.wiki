@@ -1,3 +1,3 @@
 Welcome to the Tidal wiki!
 
-* [Using Tidal outside of emacs]
+* [[Using Tidal outside of emacs]]
