@@ -1,5 +1,5 @@
 Welcome to the Tidal wiki!
 
-* [https://github.com/yaxu/Tidal/blob/master/doc/tidal.md Tidal installation and user's manual]
+* [Main documentation (installation and user's manual)(https://github.com/yaxu/Tidal/blob/master/doc/tidal.md )]
 
 * [[Using Tidal outside of emacs]]
