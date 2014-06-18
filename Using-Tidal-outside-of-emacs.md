@@ -1,3 +1,4 @@
+It seems no-one has used tidal in any other editor apart from emacs so far, for some reason, but it shouldn't be hard..
 
 ### how to use tidal from ghci directly (without emacs)
 
