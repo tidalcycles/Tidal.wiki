@@ -29,4 +29,6 @@ Or it might be worth getting the latter in advance, e.g. the Behringer ultra di2
 
 # Packing up
 
-There's a lot of videos on youtube about how to coil cables so they don't break, *definitely* worth a watch.
+There are a lot of videos on YouTube about how to coil cables so they don't break, *definitely* worth a watch.
+
+https://www.youtube.com/watch?v=pEd7ru24Vx0
