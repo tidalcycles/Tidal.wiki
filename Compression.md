@@ -8,8 +8,8 @@ CFLAGS += -g -I/usr/local/include -Wall -O3 -std=gnu99 -DCHANNELS=2 -DDIRTYCOMPR
 
 Just remove `-DDIRTYCOMPRESSOR`, save, and `make clean; make` to recreate Dirt without the compressor.
 
-In newer versions (more specifically, as of [Dirt/fb6810f](https://github.com/yaxu/Dirt/commit/fb6810fc6f856df90aae69edeef76e27a142c2f7)) the compressor is enabled by default regardless of this flag. In order to run Dirt without compression, pass a `-dc` runtime argument:
+In newer versions (more specifically, as of [Dirt/75cd48a](https://github.com/yaxu/Dirt/commit/75cd48acc65e1b7ce32c0f88014c50fb76e7c948)) the compressor is enabled by default regardless of this flag. In order to run Dirt without compression, pass a `--no-dirty-compressor` runtime argument:
 
 ```
-./dirt -dc
+./dirt --no-dirty-compressor
 ```
