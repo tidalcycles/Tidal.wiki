@@ -10,7 +10,7 @@ via something like `ntpd`, or preferably `ptpd`.
 On the remote Tidal computer, sync the host's tempo clock by setting an environment variable, e.g.:
 
 ````
-TEMPO_ADDR=<HOST IP ADDRESS> emacs &
+TIDAL_TEMPO_IP=<HOST IP ADDRESS> emacs &
 ````
 
 Replace `<HOST IP ADDRESS>` with the host's IP address.
@@ -20,6 +20,7 @@ Replace `<HOST IP ADDRESS>` with the host's IP address.
 Hopefully that was easy.
 
 ## Step 4: set up Dirt connection on another laptop
+(optional, if the remote computer has its own dirt process it will output sound to its own hardware, but it will stay synced with the host's tempo)
 
 Start up a Tidal process in Emacs, then evaluate this code:
 
