@@ -20,7 +20,7 @@ Replace `<HOST IP ADDRESS>` with the host's IP address.
 Hopefully that was easy.
 
 ## Step 4: set up Dirt connection on another laptop
-(optional, if the remote computer has its own dirt process it will output sound to its own hardware, but it will stay synced with the host's tempo)
+(optional, if the remote computer has its own dirt process running it can output sound to its own hardware, but it will stay synced with the host's tempo)
 
 Start up a Tidal process in Emacs, then evaluate this code:
 
