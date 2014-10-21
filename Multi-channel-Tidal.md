@@ -2,17 +2,11 @@ If you have a multichannel sound module, and a lot of speakers, you may wish to 
 
 ### Dirt ###
 
-To do this, first you have to start the Dirt synth with more channels than the default of 2 (stereo).
-
-As of commit [95fef4f6](https://github.com/yaxu/Dirt/commit/95fef4f60435392cca11da5b73b240c199ec8462) (July 8), you can start Dirt in multichannel mode with the command line option `--channels` or `-c`, like this:
+To do this, first you have to start the Dirt synth with more channels than the default of 2 (stereo), and it's also highly recommended to turn the compressor off:
 
 ```bash
-$ ./dirt --channels 8
+$ ./dirt --channels 4 --no-dirty-compressor
 ```
-
-If you have an older version, you have to configure and recompile the Dirt synth.
-
-First, edit the Makefile, changing `-DCHANNELS=2` into `-DCHANNELS=4`, or however many channels you have. You will probably also want to remove the `-DDIRTYCOMPRESSOR` option, as that is a mono compressors. Then, from a terminal window, change into the dirt folder, and run `make clean` and then `make`.
 
 ### Tidal ###
 
@@ -20,7 +14,7 @@ From Tidal, you address the different channels with the `pan` synth parameter, f
 
 ```
 sound "numbers:0 numbers:1 numbers:2 numbers:3"
-  |+| pan "0 1 2 3"
+  |+| pan "0 0.25 0.5 0.75"
 ```
 
-It does equal power panning, so for example `2.5` would be halfway between speakers 3 and 4 (since it starts counting at 0). If you go higher than the number of channels you have, it'll wrap round, so with 4 channels, the 5th speaker goes to the 1st channel.
+The range of the pan parameter is still from 0 to 1. So, if you had four speakers, 0 would be the first one, 0.5 would be the third, 0.625 would be panned halfway between the third and fourth, and 0.875 would be halfway between fourth and first. 1 would be the same as 0.
