@@ -1,6 +1,8 @@
 Welcome to the Tidal wiki!
 
-* [Main documentation](https://github.com/yaxu/Tidal/blob/master/doc/tidal.md) (not in the wiki)
+This is not really well used, much of the information here will be out of date.
+
+* [Main documentation](https://tidalcycles.org)
 * [[Using Tidal outside of emacs]]
 * [[Multi-channel Tidal]]
 * [[Multi-laptop Tidal]]
